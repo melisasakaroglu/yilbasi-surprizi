@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yeni Yıl Sürprizi 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0b1d3a, #000);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* ZARF */
+    .envelope {
+      width: 220px;
+      height: 140px;
+      background: #c0392b;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-top: 70px solid #e74c3c;
+    }
+
+    .click-text {
+      position: absolute;
+      bottom: -35px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* SAHNE */
+    .scene {
+      display: none;
+      text-align: center;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .tree {
+      font-size: 120px;
+      animation: glow 2s infinite alternate;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .message span {
+      display: block;
+      font-size: 22px;
+      margin-top: 10px;
+      color: #ffd700;
+    }
+
+    .decor {
+      font-size: 30px;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #0f0; }
+      to { text-shadow: 0 0 25px #7CFF7C; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="click-text">Zarfa tıkla ✉️</div>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="tree">🎄</div>
+    <div class="decor">✨ 🎁 ⭐ ❄️</div>
+    <div class="message">
+      Mutlu Yıllar 🎉
+      <span>İyi ki varsın 💙</span>
+    </div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      document.querySelector('.envelope').style.display = 'none';
+      document.getElementById('scene').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
